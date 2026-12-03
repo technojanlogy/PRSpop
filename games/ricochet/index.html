@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Prism Ricochet — Technojanlogy Arcade</title>
+  <link rel="icon" type="image/svg+xml" href="../../icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <a href="../../index.html" class="icon-btn link-btn" aria-label="Back to Technojanlogy Arcade" title="All Games">←</a>
+        <h1>Prism Ricochet</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-speed" class="icon-btn hidden" type="button" title="2x Speed">2×</button>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Theme"><span id="theme-icon">☀️</span></button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle Sound"><span id="sound-icon">🔊</span></button>
+        <button id="btn-restart" class="icon-btn" type="button" title="New Game">↻</button>
+      </div>
+    </header>
+
+    <section class="live-bar">
+      <div class="live-pill"><span class="pulse-dot"></span><span>Online:</span><strong id="online-count">1</strong></div>
+      <div class="live-pill"><span>🎮</span><span>Played:</span><strong id="played-count">0</strong></div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">WAVE</span>
+        <span id="wave-val" class="stat-value">1</span>
+      </div>
+      <div class="stat-card stat-highlight">
+        <span class="stat-label">ORBS</span>
+        <span id="balls-val" class="stat-value">1⚡</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">BEST WAVE</span>
+        <span id="best-val" class="stat-value">1</span>
+      </div>
+    </section>
+
+    <main class="stage-wrap">
+      <canvas id="rico-canvas" aria-label="Prism Ricochet arena"></canvas>
+      <div id="aim-hint" class="aim-hint">Drag anywhere &amp; release to launch orbs!</div>
+
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <p class="eyebrow">WAVE OVER</p>
+          <h2>Awesome Shots!</h2>
+          <div class="go-grid">
+            <div class="go-box"><span>Wave</span><strong id="go-wave">1</strong></div>
+            <div class="go-box"><span>Best Wave</span><strong id="go-best">1</strong></div>
+            <div class="go-box"><span>Orbs</span><strong id="go-balls">1</strong></div>
+            <div class="go-box"><span>Score</span><strong id="go-score">0</strong></div>
+          </div>
+          <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      Developed by <strong>Technojanlogy</strong> · © 2026 Technojanlogy. All rights reserved.
+    </footer>
+  </div>
+
+  <script src="../../shared/presence.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

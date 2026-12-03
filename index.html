@@ -2,167 +2,162 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>PRS Pop — Color-Flow Chain Puzzle</title>
+  <title>Technojanlogy Arcade — 5 Universal Games</title>
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="hub.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="top-bar">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <h1>PRS Pop</h1>
+  <div class="hub-shell">
+    <header class="hub-header">
+      <div class="hub-brand">
+        <span class="hub-logo" aria-hidden="true">🎮</span>
+        <div>
+          <h1>Technojanlogy Arcade</h1>
+          <p class="hub-subtitle">5 instant games for every age &amp; device</p>
+        </div>
       </div>
-      <div class="top-actions">
-        <button id="btn-theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle Theme">
-          <span id="theme-icon">☀️</span>
-        </button>
-        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Toggle Sound">
-          <span id="sound-icon">🔊</span>
-        </button>
-        <button id="btn-help" class="icon-btn" type="button" aria-label="How to play" title="How to Play">?</button>
-        <button id="btn-restart" class="icon-btn" type="button" aria-label="Restart game" title="New Game">↻</button>
-      </div>
+      <button id="btn-theme" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle Light/Dark Theme">
+        <span id="theme-icon">☀️</span>
+      </button>
     </header>
 
-    <!-- Live Online & Played Strip -->
-    <section class="live-bar" aria-label="Live player activity">
+    <section class="live-bar" aria-label="Live arcade activity">
       <div class="live-pill">
         <span class="pulse-dot" aria-hidden="true"></span>
-        <span class="live-label">Online:</span>
-        <strong id="online-count" class="live-num">1</strong>
+        <span>Online:</span>
+        <strong id="online-count">1</strong>
       </div>
       <div class="live-pill">
-        <span aria-hidden="true">🎮</span>
-        <span class="live-label">Played:</span>
-        <strong id="played-count" class="live-num">0</strong>
-        <span id="live-mode-badge" class="live-mode-badge">DEVICE</span>
+        <span aria-hidden="true">🕹️</span>
+        <span>Total Played:</span>
+        <strong id="played-count">0</strong>
       </div>
     </section>
 
-    <!-- Score, High Number & Best Bar -->
-    <section class="stats-row" aria-label="Scoreboard">
-      <div class="stat-card">
-        <span class="stat-label">SCORE</span>
-        <span id="score-val" class="stat-value">0</span>
-      </div>
-
-      <div class="stat-card stat-highlight">
-        <span class="stat-label">HIGH #</span>
-        <div class="high-num-wrap">
-          <div id="high-num-badge" class="mini-tier-badge tier-1">
-            <span id="high-num-val" class="mini-tier-num">2</span>
+    <main class="games-grid">
+      <a class="game-card card-1" href="games/prs-pop/index.html">
+        <div class="card-top">
+          <span class="game-badge">PUZZLE · RELAXING</span>
+          <span class="card-stat" id="stat-prs-pop">Best: 0</span>
+        </div>
+        <div class="card-body">
+          <div class="game-icon" aria-hidden="true">🔢</div>
+          <div>
+            <h2>1. PRS Pop</h2>
+            <p>Place &amp; match 3+ numbers (`1 → 2 → 3...`) to trigger chain combos and climb your High #.</p>
           </div>
         </div>
-        <span id="alltime-high-sub" class="stat-sub">MAX 2</span>
-      </div>
+        <span class="play-cta">Play Now →</span>
+      </a>
 
-      <div class="stat-card">
-        <span class="stat-label">BEST SCORE</span>
-        <span id="best-val" class="stat-value">0</span>
-      </div>
-    </section>
-
-    <!-- Queue & Power-up Tray -->
-    <section class="tray-row" aria-label="Tile Queue and Tools">
-      <button id="btn-hold" class="tray-box tray-interactive" type="button" title="Hold or Swap current tile (H)">
-        <span class="tray-label">HOLD</span>
-        <div id="hold-slot" class="preview-slot empty-slot">
-          <span class="slot-hint">SWAP</span>
+      <a class="game-card card-2" href="games/rhythm-stack/index.html">
+        <div class="card-top">
+          <span class="game-badge">ARCADE · ONE-TAP</span>
+          <span class="card-stat" id="stat-stack">Best: 0</span>
         </div>
-      </button>
-
-      <div class="tray-box tray-current">
-        <span class="tray-label">PLACE</span>
-        <div id="current-slot" class="preview-slot"></div>
-      </div>
-
-      <div class="tray-box">
-        <span class="tray-label">NEXT</span>
-        <div id="next-slot" class="preview-slot preview-small"></div>
-      </div>
-
-      <button id="btn-hammer" class="tray-box tray-interactive" type="button" title="Clear any 1 tile (Earned on 3x+ combos)">
-        <span class="tray-label">CLEAR</span>
-        <div class="hammer-wrap">
-          <span class="hammer-icon" aria-hidden="true">🔨</span>
-          <span id="hammer-count" class="hammer-count">1</span>
+        <div class="card-body">
+          <div class="game-icon" aria-hidden="true">🗼</div>
+          <div>
+            <h2>2. Beat Stack</h2>
+            <p>Tap on the beat to stack sliding blocks sky-high. Hit Perfect streaks to widen your tower!</p>
+          </div>
         </div>
-      </button>
-    </section>
+        <span class="play-cta">Play Now →</span>
+      </a>
 
-    <!-- Main 6x6 Game Board -->
-    <main class="board-stage">
-      <div id="board-wrap" class="board-wrap">
-        <div id="board" class="board" role="grid" aria-label="6 by 6 puzzle grid"></div>
-        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
-        <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
-      </div>
-      <p id="status-hint" class="status-hint">Match <strong>3+</strong> same numbers: <strong>1 → 2 → 3 → 4...</strong> Higher numbers drop as you climb!</p>
+      <a class="game-card card-3" href="games/tiny-world/index.html">
+        <div class="card-top">
+          <span class="game-badge">COZY · CREATIVE</span>
+          <span class="card-stat" id="stat-tiny">0 / 12 Wonders</span>
+        </div>
+        <div class="card-body">
+          <div class="game-icon" aria-hidden="true">🏝️</div>
+          <div>
+            <h2>3. Tiny World</h2>
+            <p>Drag &amp; merge sprouts, brooks, and cottages to bring a peaceful floating island to life.</p>
+          </div>
+        </div>
+        <span class="play-cta">Play Now →</span>
+      </a>
+
+      <a class="game-card card-4" href="games/daily-logic/index.html">
+        <div class="card-top">
+          <span class="game-badge">DAILY · LOGIC</span>
+          <span class="card-stat" id="stat-logic">Streak: 0 🔥</span>
+        </div>
+        <div class="card-body">
+          <div class="game-icon" aria-hidden="true">🔗</div>
+          <div>
+            <h2>4. Node Flow</h2>
+            <p>Connect matching nodes and fill every tile without crossing paths. New Daily Puzzle every day!</p>
+          </div>
+        </div>
+        <span class="play-cta">Play Now →</span>
+      </a>
+
+      <a class="game-card card-5" href="games/ricochet/index.html">
+        <div class="card-top">
+          <span class="game-badge">PHYSICS · BOUNCE</span>
+          <span class="card-stat" id="stat-ricochet">Best Wave: 1</span>
+        </div>
+        <div class="card-body">
+          <div class="game-icon" aria-hidden="true">⚡</div>
+          <div>
+            <h2>5. Prism Ricochet</h2>
+            <p>Aim &amp; launch bouncing energy orbs to shatter glowing pegs and multiply your volley!</p>
+          </div>
+        </div>
+        <span class="play-cta">Play Now →</span>
+      </a>
     </main>
 
-    <!-- Developer & Copyright Footer -->
-    <footer class="app-footer">
+    <footer class="hub-footer">
       Developed by <strong>Technojanlogy</strong> · © 2026 Technojanlogy. All rights reserved.
     </footer>
   </div>
 
-  <!-- How To Play Modal -->
-  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="help-title">How to Play PRS Pop</h2>
-        <button id="btn-close-help" class="icon-btn" type="button" aria-label="Close help">✕</button>
-      </div>
-      <ul class="help-list">
-        <li><strong>Tap or Drag &amp; Release</strong> on any empty square to place your current tile.</li>
-        <li><strong>Connect 3 or more</strong> matching numbers (up, down, left, right) to level up: <code>1 + 1 + 1 → 2</code>, <code>2 + 2 + 2 → 3</code>, and so on!</li>
-        <li><strong>High-Number Drops:</strong> As your board climbs, higher numbers also appear in <em>PLACE</em> &amp; <em>NEXT</em> so you can keep pushing higher!</li>
-        <li><strong>Climb the High #:</strong> Keep merging to push your <strong>HIGH #</strong> as far as possible—there is no limit!</li>
-        <li><strong>Hold Slot (H) &amp; Clear (🔨):</strong> Save tricky tiles in Hold, and earn extra Clear Hammers on 3x+ combos.</li>
-      </ul>
-      <div class="tier-legend" id="tier-legend" aria-label="Number evolution order"></div>
-      <button id="btn-start-play" class="primary-btn" type="button">Got It, Let’s Play!</button>
-    </div>
-  </div>
+  <script src="shared/presence.js"></script>
+  <script>
+    (() => {
+      const themeBtn = document.getElementById('btn-theme');
+      const themeIcon = document.getElementById('theme-icon');
+      const savedTheme = localStorage.getItem('prspop_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      themeIcon.textContent = savedTheme === 'light' ? '🌙' : '☀️';
 
-  <!-- Game Over Modal -->
-  <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
-    <div class="modal-card gameover-card">
-      <p class="gameover-eyebrow">BOARD FULL</p>
-      <h2 id="gameover-title">Great Run!</h2>
-      <div class="gameover-stats">
-        <div class="go-stat">
-          <span>Final Score</span>
-          <strong id="go-score">0</strong>
-        </div>
-        <div class="go-stat">
-          <span>Best Score</span>
-          <strong id="go-best">0</strong>
-        </div>
-        <div class="go-stat">
-          <span>High Number</span>
-          <strong id="go-high-num">2</strong>
-        </div>
-        <div class="go-stat">
-          <span>All-Time High #</span>
-          <strong id="go-alltime-num">2</strong>
-        </div>
-      </div>
-      <div class="go-combo-line">Max Chain Combo: <strong id="go-combo">1x</strong></div>
-      <div id="new-record-pill" class="new-record-pill hidden">🏆 New Personal Best!</div>
-      <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
-    </div>
-  </div>
+      themeBtn.addEventListener('click', () => {
+        const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = cur === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('prspop_theme', next);
+        themeIcon.textContent = next === 'light' ? '🌙' : '☀️';
+      });
 
-  <script src="audio.js"></script>
-  <script src="presence.js"></script>
-  <script src="game.js"></script>
+      if (window.presenceTracker) {
+        window.presenceTracker.init();
+      }
+
+      try {
+        const prsBest = Number(localStorage.getItem('prspop_best') || 0);
+        const prsHigh = Number(localStorage.getItem('prspop_best_tier') || 1);
+        document.getElementById('stat-prs-pop').textContent = `Best: ${prsBest.toLocaleString()} · #${prsHigh}`;
+
+        const stackBest = Number(localStorage.getItem('beatstack_best') || 0);
+        document.getElementById('stat-stack').textContent = `Best: ${stackBest}`;
+
+        const tinyDisc = JSON.parse(localStorage.getItem('tinyworld_discovered') || '[]');
+        document.getElementById('stat-tiny').textContent = `${tinyDisc.length} / 12 Wonders`;
+
+        const logicStreak = Number(localStorage.getItem('nodeflow_streak') || 0);
+        document.getElementById('stat-logic').textContent = `Streak: ${logicStreak} 🔥`;
+
+        const ricoBest = Number(localStorage.getItem('ricochet_best_wave') || 1);
+        document.getElementById('stat-ricochet').textContent = `Best Wave: ${ricoBest}`;
+      } catch {}
+    })();
+  </script>
 </body>
 </html>

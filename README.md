@@ -1,28 +1,16 @@
-# PRS Pop — Color-Flow Chain-Pop Puzzle
+# Technojanlogy Arcade — 5 Universal HTML5 Games
 
-A fast, tactile, cross-platform HTML5 puzzle game built for mobile touch, desktop mouse, and keyboard play.
+Five cross-platform, mobile + desktop web games ready for GitHub Pages or any static web host.
 
-## Features
-- **Sequential Merging + High-Number Drops:** Match **3 or more** same numbers (`1 + 1 + 1 → 2`, `2 + 2 + 2 → 3`, `3 + 3 + 3 → 4`, and so on). As you climb, higher numbers also appear in your **PLACE / NEXT** queue so you can keep pushing your **HIGH #** and **MAX** higher!
-- **Chain Combos & Power-Ups:** Trigger `2x`, `3x`, `4x+` cascades for huge points and earn **Clear Hammers** (🔨), plus a **Hold** (`H`) slot and **WILD** tiles.
-- **Live Online & Total Played Counter:** Tracks active players and total games played.
+## Games Included
+1. **PRS Pop** (`games/prs-pop/`) — Sequential number & chain-pop puzzle (`1 → 2 → 3 → 4...`) with escalating drops and High # tracking.
+2. **Beat Stack** (`games/rhythm-stack/`) — One-tap rhythm timing stacker with Perfect streaks and block widening.
+3. **Tiny World** (`games/tiny-world/`) — Cozy drag-and-merge floating island builder (12 Wonders to discover).
+4. **Node Flow** (`games/daily-logic/`) — Wordless Daily Logic Challenge + Endless mode with shareable results.
+5. **Prism Ricochet** (`games/ricochet/`) — Physics aim-and-bounce peg breaker with multi-ball pickups.
 
-## Enable Global Live Stats on GitHub Pages (Free, 2 Minutes)
-GitHub Pages only hosts static files, so to share **real worldwide Online & Played counts** across all visitors:
-1. Create a free project at [console.firebase.google.com](https://console.firebase.google.com/) and create a **Realtime Database**.
-2. Set Realtime Database **Rules** to allow reading/writing `sessions` and `stats`:
-   ```json
-   {
-     "rules": {
-       "sessions": { ".read": true, ".write": true },
-       "stats": { ".read": true, ".write": true }
-     }
-   }
-   ```
-3. Copy your database URL (e.g. `https://your-project-default-rtdb.firebaseio.com`).
-4. Paste it into `FIREBASE_DB_URL` at the top of `presence.js`, then upload/push to GitHub!
-
-*(Without `FIREBASE_DB_URL`, the counter automatically tracks real multi-tab + device plays locally.)*
+## Enable Worldwide Live Online & Played Stats (Optional, Free)
+Paste your Firebase Realtime Database URL into `FIREBASE_DB_URL` at the top of `shared/presence.js`.
 
 ---
 Developed by **Technojanlogy** · © 2026 Technojanlogy. All rights reserved.

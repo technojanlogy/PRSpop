@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Tiny World — Technojanlogy Arcade</title>
+  <link rel="icon" type="image/svg+xml" href="../../icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <a href="../../index.html" class="icon-btn link-btn" aria-label="Back to Technojanlogy Arcade" title="All Games">←</a>
+        <h1>Tiny World</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-book" class="icon-btn" type="button" title="Discovery Book">📖</button>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Theme"><span id="theme-icon">☀️</span></button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Toggle Sound"><span id="sound-icon">🔊</span></button>
+        <button id="btn-reset" class="icon-btn" type="button" title="New Island">↻</button>
+      </div>
+    </header>
+
+    <section class="live-bar">
+      <div class="live-pill"><span class="pulse-dot"></span><span>Online:</span><strong id="online-count">1</strong></div>
+      <div class="live-pill"><span>🎮</span><span>Played:</span><strong id="played-count">0</strong></div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">HARMONY</span>
+        <span id="harmony-val" class="stat-value">0</span>
+      </div>
+      <div class="stat-card stat-highlight">
+        <span class="stat-label">WONDERS</span>
+        <span id="wonders-val" class="stat-value">0 / 12</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">MERGES</span>
+        <span id="merges-val" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <main class="island-stage">
+      <div id="island-wrap" class="island-wrap">
+        <div id="island-grid" class="island-grid" role="grid" aria-label="5 by 5 tiny island"></div>
+        <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+      </div>
+      <p id="status-hint" class="status-hint">Tap or drag two matching items together to grow your island!</p>
+    </main>
+
+    <section class="spawn-bar" aria-label="Island creation tools">
+      <button id="btn-spawn-plant" class="spawn-btn" type="button">
+        <span>🌱</span><small>+ Sprout</small>
+      </button>
+      <button id="btn-spawn-water" class="spawn-btn" type="button">
+        <span>💧</span><small>+ Dew</small>
+      </button>
+      <button id="btn-spawn-pack" class="spawn-btn" type="button">
+        <span>✨</span><small>Drop 3</small>
+      </button>
+      <button id="btn-recycle" class="spawn-btn" type="button" title="Remove any item to clear space">
+        <span>🧹</span><small>Clear</small>
+      </button>
+    </section>
+
+    <footer class="app-footer">
+      Developed by <strong>Technojanlogy</strong> · © 2026 Technojanlogy. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- Discovery Book Modal -->
+  <div id="book-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Island Wonders (12)</h2>
+        <button id="btn-close-book" class="icon-btn" type="button">✕</button>
+      </div>
+      <p class="book-tip">Tip: Combine <strong>🌱 Sprout + 💧 Dew</strong> for a surprise Blossom shortcut!</p>
+      <div id="book-grid" class="book-grid"></div>
+    </div>
+  </div>
+
+  <script src="../../shared/presence.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
