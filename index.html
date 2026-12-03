@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PRS Pop — Color-Flow Chain Puzzle</title>
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>PRS Pop</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-theme" class="icon-btn" type="button" aria-label="Toggle light or dark theme" title="Toggle Theme">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Toggle Sound">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button id="btn-help" class="icon-btn" type="button" aria-label="How to play" title="How to Play">?</button>
+        <button id="btn-restart" class="icon-btn" type="button" aria-label="Restart game" title="New Game">↻</button>
+      </div>
+    </header>
+
+    <!-- Live Online & Played Strip -->
+    <section class="live-bar" aria-label="Live player activity">
+      <div class="live-pill">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="live-label">Online:</span>
+        <strong id="online-count" class="live-num">1</strong>
+      </div>
+      <div class="live-pill">
+        <span aria-hidden="true">🎮</span>
+        <span class="live-label">Played:</span>
+        <strong id="played-count" class="live-num">0</strong>
+        <span id="live-mode-badge" class="live-mode-badge">DEVICE</span>
+      </div>
+    </section>
+
+    <!-- Score, High Number & Best Bar -->
+    <section class="stats-row" aria-label="Scoreboard">
+      <div class="stat-card">
+        <span class="stat-label">SCORE</span>
+        <span id="score-val" class="stat-value">0</span>
+      </div>
+
+      <div class="stat-card stat-highlight">
+        <span class="stat-label">HIGH #</span>
+        <div class="high-num-wrap">
+          <div id="high-num-badge" class="mini-tier-badge tier-1">
+            <span id="high-num-val" class="mini-tier-num">2</span>
+          </div>
+        </div>
+        <span id="alltime-high-sub" class="stat-sub">MAX 2</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">BEST SCORE</span>
+        <span id="best-val" class="stat-value">0</span>
+      </div>
+    </section>
+
+    <!-- Queue & Power-up Tray -->
+    <section class="tray-row" aria-label="Tile Queue and Tools">
+      <button id="btn-hold" class="tray-box tray-interactive" type="button" title="Hold or Swap current tile (H)">
+        <span class="tray-label">HOLD</span>
+        <div id="hold-slot" class="preview-slot empty-slot">
+          <span class="slot-hint">SWAP</span>
+        </div>
+      </button>
+
+      <div class="tray-box tray-current">
+        <span class="tray-label">PLACE</span>
+        <div id="current-slot" class="preview-slot"></div>
+      </div>
+
+      <div class="tray-box">
+        <span class="tray-label">NEXT</span>
+        <div id="next-slot" class="preview-slot preview-small"></div>
+      </div>
+
+      <button id="btn-hammer" class="tray-box tray-interactive" type="button" title="Clear any 1 tile (Earned on 3x+ combos)">
+        <span class="tray-label">CLEAR</span>
+        <div class="hammer-wrap">
+          <span class="hammer-icon" aria-hidden="true">🔨</span>
+          <span id="hammer-count" class="hammer-count">1</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Main 6x6 Game Board -->
+    <main class="board-stage">
+      <div id="board-wrap" class="board-wrap">
+        <div id="board" class="board" role="grid" aria-label="6 by 6 puzzle grid"></div>
+        <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+        <div id="floating-layer" class="floating-layer" aria-hidden="true"></div>
+      </div>
+      <p id="status-hint" class="status-hint">Match <strong>3+</strong> same numbers: <strong>1 → 2 → 3 → 4...</strong> Higher numbers drop as you climb!</p>
+    </main>
+
+    <!-- Developer & Copyright Footer -->
+    <footer class="app-footer">
+      Developed by <strong>Technojanlogy</strong> · © 2026 Technojanlogy. All rights reserved.
+    </footer>
+  </div>
+
+  <!-- How To Play Modal -->
+  <div id="help-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="help-title">How to Play PRS Pop</h2>
+        <button id="btn-close-help" class="icon-btn" type="button" aria-label="Close help">✕</button>
+      </div>
+      <ul class="help-list">
+        <li><strong>Tap or Drag &amp; Release</strong> on any empty square to place your current tile.</li>
+        <li><strong>Connect 3 or more</strong> matching numbers (up, down, left, right) to level up: <code>1 + 1 + 1 → 2</code>, <code>2 + 2 + 2 → 3</code>, and so on!</li>
+        <li><strong>High-Number Drops:</strong> As your board climbs, higher numbers also appear in <em>PLACE</em> &amp; <em>NEXT</em> so you can keep pushing higher!</li>
+        <li><strong>Climb the High #:</strong> Keep merging to push your <strong>HIGH #</strong> as far as possible—there is no limit!</li>
+        <li><strong>Hold Slot (H) &amp; Clear (🔨):</strong> Save tricky tiles in Hold, and earn extra Clear Hammers on 3x+ combos.</li>
+      </ul>
+      <div class="tier-legend" id="tier-legend" aria-label="Number evolution order"></div>
+      <button id="btn-start-play" class="primary-btn" type="button">Got It, Let’s Play!</button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-title">
+    <div class="modal-card gameover-card">
+      <p class="gameover-eyebrow">BOARD FULL</p>
+      <h2 id="gameover-title">Great Run!</h2>
+      <div class="gameover-stats">
+        <div class="go-stat">
+          <span>Final Score</span>
+          <strong id="go-score">0</strong>
+        </div>
+        <div class="go-stat">
+          <span>Best Score</span>
+          <strong id="go-best">0</strong>
+        </div>
+        <div class="go-stat">
+          <span>High Number</span>
+          <strong id="go-high-num">2</strong>
+        </div>
+        <div class="go-stat">
+          <span>All-Time High #</span>
+          <strong id="go-alltime-num">2</strong>
+        </div>
+      </div>
+      <div class="go-combo-line">Max Chain Combo: <strong id="go-combo">1x</strong></div>
+      <div id="new-record-pill" class="new-record-pill hidden">🏆 New Personal Best!</div>
+      <button id="btn-play-again" class="primary-btn" type="button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="presence.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
